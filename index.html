@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10100f">
+  <title>Umbral — Cenizas de Valdora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Juego de acción isométrico"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">UMBRAL</div><div class="brand-sub">CENIZAS DE VALDORA</div></div></div>
+      <div class="zone"><span class="zone-kicker">REGIÓN · ACTO I</span><strong>El bosque marchito</strong></div>
+      <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Sonido">♫</button><button class="icon-btn" id="helpBtn" title="Controles">?</button></div>
+    </header>
+    <section class="quest-card"><div class="quest-label"><span class="quest-icon">✧</span> MISIÓN PRINCIPAL</div><h2>Un silencio antinatural</h2><p>Derrota a los espectros<br>que acechan el sendero.</p><div class="quest-progress"><span id="questCount">0 / 6</span><div class="progress-track"><i id="questBar"></i></div></div><div class="quest-reward">◈ <span>Recompensa</span> <b>120 XP</b></div></section>
+    <div class="area-label"><span class="area-dot"></span><span id="areaName">SENDERO DE LAS CENIZAS</span></div>
+    <div class="toast" id="toast"></div>
+    <aside class="right-rail"><button class="rail-button" id="charBtn"><span>♙</span><small>PERSONAJE</small></button><button class="rail-button" id="inventoryBtn"><span>▦</span><small>INVENTARIO</small><i class="rail-dot" id="lootDot"></i></button><button class="rail-button" id="mapBtn"><span>⌖</span><small>MAPA</small></button></aside>
+    <div class="minimap"><div class="map-title">VALDORA · ESTE</div><div class="map-canvas" id="miniMap"><span class="map-player"></span><span class="map-marker m1"></span><span class="map-marker m2"></span><span class="map-marker m3"></span><span class="map-path"></span></div><div class="map-coords">◈ ZONA SALVAJE <span>LV. 1–5</span></div></div>
+    <div class="combat-tip" id="combatTip"><span class="mouse-symbol">⌖</span> <b>CLIC DERECHO</b> para moverte <i>·</i> <b>CLIC IZQUIERDO</b> para atacar</div>
+    <section class="bottom-ui">
+      <div class="hero-panel"><div class="portrait"><div class="portrait-rune">ᚷ</div><span class="portrait-level">01</span></div><div class="hero-info"><strong>Errante</strong><span>VAGABUNDO · HUMANO</span><div class="xp-track"><i id="xpBar"></i></div><small id="xpText">0 / 100 XP</small></div></div>
+      <div class="orb-wrap"><div class="orb health-orb"><div class="orb-fill" id="healthFill"></div><span>♥</span></div><div class="orb-caption">VIDA</div></div>
+      <div class="action-bar"><button class="skill basic selected" data-skill="basic"><span class="skill-glyph">⚔</span><kbd>LMB</kbd><small>GOLPE</small></button><button class="skill" data-skill="dash"><span class="skill-glyph">➶</span><kbd>Q</kbd><small>EMBESTIDA</small><i class="cooldown"></i></button><button class="skill" data-skill="nova"><span class="skill-glyph">✧</span><kbd>R</kbd><small>ESTALLIDO</small><i class="cooldown"></i></button><button class="skill" data-skill="heal"><span class="skill-glyph">✚</span><kbd>E</kbd><small>ALIENTO</small><i class="cooldown"></i></button><div class="potion-wrap"><button id="potionBtn" class="potion"><span>⚗</span><kbd>1</kbd></button><small>PÓCIMA <b id="potionCount">3</b></small></div></div>
+      <div class="orb-wrap mana-wrap"><div class="orb mana-orb"><div class="orb-fill" id="manaFill"></div><span>✦</span></div><div class="orb-caption">ESENCIA</div></div>
+      <div class="bottom-right"><div class="gold-count">◈ <b id="goldCount">0</b></div><div class="online-status"><i></i> MODO AVENTURA</div></div>
+    </section>
+    <div class="overlay" id="panelOverlay"><section class="modal-panel"><button class="close-modal" id="closePanel">×</button><div id="panelContent"></div></section></div>
+    <div class="overlay intro-overlay" id="intro"><section class="intro-card"><div class="intro-emblem">✦</div><div class="eyebrow">UNA AVENTURA DE VALDORA</div><h1>Las cenizas<br><em>recuerdan.</em></h1><p>Algo antiguo ha despertado bajo el bosque.<br>El sendero no volverá a ser el mismo.</p><button id="beginBtn" class="primary-btn">ENTRAR EN VALDORA <span>→</span></button><div class="intro-note">PROTOTIPO JUGABLE · UN JUGADOR</div></section></div>
+    <div class="overlay help-overlay" id="helpOverlay"><section class="help-card"><button class="close-modal" id="closeHelp">×</button><div class="eyebrow">GUÍA DE CAMPO</div><h2>Sobrevive al bosque</h2><div class="help-grid"><div><kbd>CLIC DERECHO</kbd><span>Caminar hasta la posición</span></div><div><kbd>CLIC IZQUIERDO</kbd><span>Atacar enemigo cercano</span></div><div><kbd>W A S D</kbd><span>Movimiento directo</span></div><div><kbd>Q · R · E</kbd><span>Habilidades especiales</span></div><div><kbd>1</kbd><span>Usar una poción de vida</span></div><div><kbd>I</kbd><span>Abrir el inventario</span></div></div><button id="gotIt" class="primary-btn">ENTENDIDO <span>→</span></button></section></div>
+    <div id="mobileControls"><button data-mobile="attack">⚔</button><div><button data-mobile="up">▲</button><button data-mobile="left">◀</button><button data-mobile="down">▼</button><button data-mobile="right">▶</button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
